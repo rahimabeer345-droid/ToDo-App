@@ -1,61 +1,39 @@
-body{
-    background-color: rgb(0, 0, 60);
-    font-family: 'poppins', sans-serif;
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
 }
 
-h1{
-    text-align: center;
-    font-family: "caveat", cursive;
-    color: white;
-}
-
-
-
-.quiz-box {
-  width: 450px;
-  margin: 80px auto;
+.container {
+  width: 300px;
+  margin: 100px auto;
   background: white;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.15);
-  font-family: Arial;
-}
-#ques {
-  font-size: 20px;
-  margin-bottom: 20px;
-  color: #222;
-}
-.option {
-  display: flex;
-  align-items: center;
-  padding: 12px;
-  margin-bottom: 10px;
-  background: #f4f4f4;
-  border-radius: 6px;
-  border: 1px solid #ddd;
-  cursor: pointer;
-  transition: 0.3s;
+  padding: 20px;
+  border-radius: 5px;
 }
 
-.option:hover {
-  background: #e7efff;
-  border-color: #4a6cff;
+h1 {
+  text-align: center;
 }
-.options {
-  margin-right: 10px;
-}
-#btn {
+
+input {
   width: 100%;
-  padding: 12px;
-  background: #4a6cff;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 8px;
   cursor: pointer;
 }
 
-#btn:disabled {
-  background: #aaa;
-  cursor: not-allowed;
+li {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+  margin-left: 5px;
+  font-size: 12px;
 }

@@ -1,46 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Quiz App</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body onload="nextQuestion()">
-    
-                <h1>Quiz App</h1>
-                
-            </div>
-<div class="quiz-box">
-  <h2 id="ques"></h2>
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <label class="option">
-    <input type="radio" class="options" name="opt" value="1" onclick="clicked()" />
-    <span id="opt1"></span>
-  </label>
+  <div class="container">
+    <h1>My To-Do List</h1>
 
-  <br>
-  <br>
-  <label class="option">
-    <input type="radio" class="options" name="opt" value="2" onclick="clicked()" />
-    <span id="opt2"></span>
-  </label>
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button onclick="addTask()">Add Task</button>
 
-  <br>
-  <br>
-  <label class="option">
-    <input type="radio" class="options" name="opt" value="3" onclick="clicked()" />
-    <span id="opt3"></span>
-  </label>
-<br>
-<br>
-  <button id="btn" disabled onclick="nextQuestion()">Next</button>
-</div>
+    <ul id="taskList"></ul>
+  </div>
 
-
-
-           
-        <script src="./script.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    </body>
-</html>
+  <script src="script.js"></script>
+  <script type="module" src="firebase.js"></script>
+</body>

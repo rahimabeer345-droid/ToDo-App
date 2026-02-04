@@ -1,124 +1,60 @@
-var questions = [
-    {
-      question: "Q1: HTML Stands for?",
-      option1: "Hyper Text Markup Language",
-      option2: "Hyper Tech Markup Language",
-      option3: "Hyper Touch Markup Language",
-      corrAnswer: "Hyper Text Markup Language",
-    },
-    {
-      question: "Q2: CSS Stands for",
-      option1: "Cascoding Style Sheets",
-      option2: "Cascading Style Sheets",
-      option3: "Cascating Style Sheets",
-      corrAnswer: "Cascading Style Sheets",
-    },
-    {
-      question: "Q3: Which tag is used for most large heading",
-      option1: "<h6>",
-      option2: "<h2>",
-      option3: "<h1>",
-      corrAnswer: "<h1>",
-    },
-    {
-      question: "Q4: Which tag is used to make element unique ",
-      option1: "id",
-      option2: "class  ",
-      option3: "label",
-      corrAnswer: "id",
-    },
-    {
-      question: "Q5: Any element assigned with id, can be get in css ",
-      option1: "by # tag",
-      option2: "by @ tag",
-      option3: "by & tag",
-      corrAnswer: "by # tag",
-    },
-    {
-      question: "Q6: CSS can be used with ______ methods ",
-      option1: "8",
-      option2: "3",
-      option3: "4",
-      corrAnswer: "3",
-    },
-    {
-      question: "Q7: In JS variable types are ___________ ",
-      option1: "6",
-      option2: "3",
-      option3: "8",
-      corrAnswer: "8",
-    },
-    {
-      question: "Q8: In array we can use key name and value ",
-      option1: "True",
-      option2: "False",
-      option3: "None of above",
-      corrAnswer: "False",
-    },
-    {
-      question: "Q9: toFixed() is used to define length of decimal ",
-      option1: "True",
-      option2: "False",
-      option3: "None of above",
-      corrAnswer: "True",
-    },
-    {
-      question: "Q10: push() method is used to add element in the start of array ",
-      option1: "True",
-      option2: "False",
-      option3: "None of above",
-      corrAnswer: "False",
-    },
-  ];
-  var button = document.getElementById("btn");
-  var question = document.getElementById("ques");
-  var option1 = document.getElementById("opt1");
-  var option2 = document.getElementById("opt2");
-  var option3 = document.getElementById("opt3");
-  var index = 0;
-  var score = 0;
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+displayTasks();
 
-  
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let taskText = input.value.trim();
 
+  if (taskText === "") {
+    alert("Please enter a task");
+    return;
+  }
 
-  
-  function nextQuestion() {
-    var options = document.getElementsByClassName("options");
-  
-    for (var i = 0; i < options.length; i++) {
-      if (options[i].checked) {
-        var selectedOption = options[i].value;
-        var getOption = questions[index - 1][`option${selectedOption}`];
-        var corrAnswer = questions[index - 1]["corrAnswer"];
-  
-        if (getOption === corrAnswer) {
-          score++;
-        }
-  
-        alert(getOption);
-      }
-  
-      options[i].checked = false;
-    }
-    button.disabled = true;
-  
-    if (index > questions.length - 1) {
-      Swal.fire({
-        title: "Good job!",
-        text: `Your score is ${((score / questions.length) * 100).toFixed(2)}`,
-        icon: "success",
+  tasks.push(taskText);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  input.value = "";
+  displayTasks();
+}
+
+function displayTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    let li = document.createElement("li");
+    li.innerHTML = task;
+
+    let editBtn = document.createElement("button");
+    editBtn.innerText = "Edit";
+    editBtn.className = "edit-btn";
+    editBtn.onclick = function () {
+      editTask(index);
+    };
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "Delete";
+    deleteBtn.className = "delete-btn";
+    deleteBtn.onclick = function () {
+      deleteTask(index);
+    };
+
+    li.appendChild(editBtn);
+    li.appendChild(deleteBtn);
+    list.appendChild(li);
   });
+}
 
+function editTask(index) {
+  let newTask = prompt("Edit your task", tasks[index]);
+  if (newTask !== null && newTask.trim() !== "") {
+    tasks[index] = newTask.trim();
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    displayTasks();
+  }
+}
 
-    } else {
-      question.innerText = questions[index].question;
-      option1.innerText = questions[index].option1;
-      option2.innerText = questions[index].option2;
-      option3.innerText = questions[index].option3;
-      index++;
-    }
-  }
-  
-  function clicked() {
-    button.disabled = false;
-  }
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  displayTasks();
+}
